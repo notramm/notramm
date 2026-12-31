@@ -33,7 +33,7 @@ LON = float(os.environ.get("GH_LON", "78.9629"))
 TZ_OFFSET_MIN = int(os.environ.get("GH_TZ_MINUTES", "330"))  # IST = +05:30
 STATUS = os.environ.get(
     "GH_STATUS",
-    "Frontend or full-stack engineer. Building AI & MERN apps.",
+    "Full stack developer. Now building with GenAI and agents.",
 )
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
@@ -99,9 +99,15 @@ FALLBACK = dict(
     pinned=[
         (
             "LumosAI",
-            "AI SaaS platform built with the PERN stack, Clerk, and Neon. Includes article, blog, image generators, and resume analyzer.",
+            "AI SaaS platform built with the PERN stack, Clerk, and Neon. Includes AI tools like article/blog generators, image generator, background & object remover, and resume analyzer.",
             2,
             "JavaScript",
+        ),
+        (
+            "Sales-Insight-Dashboard-using-Power-BI",
+            "Sales insights project using Powerbi and SQL",
+            46,
+            "",
         ),
         (
             "Zen---AI-website-builder",
@@ -110,16 +116,10 @@ FALLBACK = dict(
             "TypeScript",
         ),
         (
-            "MERN-Grocery-Delivery",
-            "Full-stack MERN web app for online grocery shopping and delivery, with cart, orders, and an admin dashboard.",
-            1,
-            "JavaScript",
-        ),
-        (
-            "indilogs",
-            "IndiLogs — A Full Stack Blog Platform",
-            0,
-            "JavaScript",
+            "Cricket-World-Cup-Data-Analytics",
+            "The Cricket Data Analytics project is made on T-20 Cricket World Cup Data.",
+            4,
+            "Jupyter Notebook",
         ),
     ],
     log=[
@@ -753,6 +753,7 @@ def section_card(d, idx=0, theme="dark"):
     if len(lines) > 3:
         lines = lines[:3]
         lines[2] = lines[2][:34].rstrip() + "…"
+    title_size = 12.5 if len(name) > 28 else 15
     B = [
         R(0, 0, 440, 134, t["card"], 'rx="10"'),
         f'<rect x="1" y="1" width="438" height="132" rx="10" fill="none" stroke="{t["line"]}" stroke-width="2"/>',
@@ -760,7 +761,7 @@ def section_card(d, idx=0, theme="dark"):
         identicon(name, 20, 22, 12, lang),
         "</g>",
         R(32, 96, 36, 3, "#000000", 'class="shd"'),
-        f'<text x="102" y="34" font-family="{FONT}" font-size="15" font-weight="bold" fill="{t["text"]}">{esc(name)}</text>',
+        f'<text x="102" y="34" font-family="{FONT}" font-size="{title_size}" font-weight="bold" fill="{t["text"]}">{esc(name)}</text>',
     ]
     for j, ln in enumerate(lines):
         B.append(
@@ -768,9 +769,10 @@ def section_card(d, idx=0, theme="dark"):
         )
     B.append(f'<text x="102" y="118" font-family="{FONT}" font-size="13" fill="{t["green"]}">★ {stars}</text>')
     if lang:
+        lang_x = min(326, max(220, 420 - int(len(lang) * 7.8)))
         B += [
-            R(310, 108, 10, 10, LANG_COLORS.get(lang, t["muted"]), 'rx="2"'),
-            f'<text x="326" y="118" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{esc(lang)}</text>',
+            R(lang_x - 16, 108, 10, 10, LANG_COLORS.get(lang, t["muted"]), 'rx="2"'),
+            f'<text x="{lang_x}" y="118" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{esc(lang)}</text>',
         ]
     return svg(440, 134, "".join(B))
 
