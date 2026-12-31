@@ -10,7 +10,7 @@
 
 <img width="100%" alt="About Ram Muduli" src="./assets/about.svg">
 
-<img width="100%" alt="GitHub stats HUD" src="./assets/hud.svg">
+<!-- <img width="100%" alt="GitHub stats HUD" src="./assets/hud.svg"> -->
 
 <img width="100%" alt="Contribution city: yearly contributions, pull requests, stars and best streak" src="./assets/city.svg">
 
