@@ -1,0 +1,38 @@
+name: Update Pixel Studio SVGs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate animated profile SVGs
+        env:
+          GH_USER: notramm
+          GH_NAME: Ram Muduli
+          GH_CITY: India
+          GH_LAT: "20.5937"
+          GH_LON: "78.9629"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EMBED_AVATAR: "1"
+        run: python api/section.py --out assets
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          git diff --cached --quiet || git commit -m "chore: refresh pixel studio SVGs"
+          git push
